@@ -126,13 +126,13 @@ exports.handler = async function(event, context) {
     const fallback = cachedData || {
       success: true,
       source: "static_fallback",
-      gold24: 129300,
-      silver10g: 1593,
-      silver: 159300,
-      gold22: 118525,
-      gold20: 107750,
-      gold18: 96975,
-      silverSale: 1593,
+      gold24: 128900,
+      silver10g: 1545,
+      silver: 154500,
+      gold22: 118158,
+      gold20: 107417,
+      gold18: 96675,
+      silverSale: 1545,
       fallback: true,
       updatedAt: new Date().toISOString()
     };

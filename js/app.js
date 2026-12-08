@@ -9,15 +9,15 @@ const USE_LIVE_MCX_API = false;
 
 // Default rates (6 digits format, e.g., 145100, 000000)
 const DEFAULT_RATES = {
-  gold24_sale: "132700",
+  gold24_sale: "130000",
   gold24_purchase: "000000",
-  gold22_sale: "121642",
+  gold22_sale: "119167",
   gold22_purchase: "000000",
-  gold20_sale: "110583",
+  gold20_sale: "108333",
   gold20_purchase: "000000",
-  gold18_sale: "099525",
+  gold18_sale: "097500",
   gold18_purchase: "000000",
-  silver_sale: "001605",
+  silver_sale: "001430",
   silver_purchase: "000000"
 };
 
@@ -183,12 +183,12 @@ function loadRates() {
     }
     // Apply fixed rates when API is paused
     if (!USE_LIVE_MCX_API) {
-      currentRates.gold24_sale = "132700";
-      const derived = computeDerivedGoldFrom24K("132700");
+      currentRates.gold24_sale = "130000";
+      const derived = computeDerivedGoldFrom24K("130000");
       currentRates.gold22_sale = derived.gold22_sale;
       currentRates.gold20_sale = derived.gold20_sale;
       currentRates.gold18_sale = derived.gold18_sale;
-      currentRates.silver_sale = "001605";
+      currentRates.silver_sale = "001430";
       localStorage.setItem(STORAGE_KEY, JSON.stringify(currentRates));
     } else if (currentRates.gold24_sale) {
       const derived = computeDerivedGoldFrom24K(currentRates.gold24_sale);
@@ -303,12 +303,12 @@ async function fetchLiveMCXRates(showToast = false) {
 
   if (!USE_LIVE_MCX_API) {
     // Keep fixed gold rates based on 145100 and silver 1865
-    currentRates.gold24_sale = "132700";
-    const derived = computeDerivedGoldFrom24K("132700");
+    currentRates.gold24_sale = "130000";
+    const derived = computeDerivedGoldFrom24K("130000");
     currentRates.gold22_sale = derived.gold22_sale;
     currentRates.gold20_sale = derived.gold20_sale;
     currentRates.gold18_sale = derived.gold18_sale;
-    currentRates.silver_sale = "001605";
+    currentRates.silver_sale = "001430";
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(currentRates));
     renderAllRates();
@@ -318,15 +318,15 @@ async function fetchLiveMCXRates(showToast = false) {
     const modalStatusText = document.getElementById("modalMcxStatusText");
     const modalStatusTime = document.getElementById("modalMcxStatusTime");
     if (modalStatusBar) modalStatusBar.className = "modal-mcx-status-bar status-live";
-    if (modalStatusText) modalStatusText.innerHTML = "📌 Fixed Mode: 24K Gold @ ₹1,32,700 | Silver @ ₹1,605 (API Paused)";
-    if (modalStatusTime) modalStatusTime.textContent = "Base: ₹1,32,700";
+    if (modalStatusText) modalStatusText.innerHTML = "📌 Fixed Mode: 24K Gold @ ₹1,30,000 | Silver @ ₹1,430 (API Paused)";
+    if (modalStatusTime) modalStatusTime.textContent = "Base: ₹1,30,000";
 
     dismissMcxErrorPopup();
 
     if (showToast) {
-      showToastNotification("Fixed Mode: 24K Gold @ ₹1,32,700 | Silver @ ₹1,605", "warning");
+      showToastNotification("Fixed Mode: 24K Gold @ ₹1,30,000 | Silver @ ₹1,430", "warning");
     }
-    console.log("[Rate Engine] Fixed Mode: 24K Gold = 132700, Silver = 1605 (API paused). Rates applied:", currentRates);
+    console.log("[Rate Engine] Fixed Mode: 24K Gold = 130000, Silver = 1430 (API paused). Rates applied:", currentRates);
     return;
   }
   if (syncBtn) {
